@@ -33,5 +33,14 @@ public class BookController {
 
     }
 
+    @GetMapping
+    public ResponseEntity<List<Book>> getAllBooks() {
+        return ResponseEntity.ok(bookService.getAllBooks());
+    }
+
+    @GetMapping("/{bookId}")
+    public ResponseEntity<Book> getBookById(@PathVariable int bookId) {
+        return ResponseEntity.ok(bookService.getBookById(bookId));
+    }
     //TODO: add GET, PATCH, PUT, DELETE APIs for book
 }

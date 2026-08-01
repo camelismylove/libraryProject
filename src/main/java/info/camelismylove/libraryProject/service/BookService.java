@@ -1,6 +1,7 @@
 package info.camelismylove.libraryProject.service;
 
 import info.camelismylove.libraryProject.enums.BookFilterType;
+import info.camelismylove.libraryProject.exceptions.BookNotFoundException;
 import info.camelismylove.libraryProject.models.Author;
 import info.camelismylove.libraryProject.models.Book;
 import info.camelismylove.libraryProject.repository.AuthorRepositoryInterface;
@@ -74,5 +75,17 @@ public class BookService {
 
     public Book save(Book book){
         return bookRepositoryInterface.save(book);
+    }
+
+    public List<Book> getAllBooks() {
+        return bookRepositoryInterface.findAll();
+    }
+
+    public Book getBookById(int bookId) {
+        return bookRepositoryInterface.findById(bookId)
+                .orElseThrow(() ->
+                        new BookNotFoundException(
+                                "Book not found with id: " + bookId
+                        ));
     }
 }
